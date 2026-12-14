@@ -1,28 +1,12 @@
 # ClipCaption
 
-ClipCaption is a web starter app for short-video speech transcription and subtitle editing. Upload a video up to 60 seconds, transcribe speech with open-source Whisper, edit text and timing, then export an `.srt` subtitle file.
+Static browser-first subtitle creator for Vercel. Select a browser-decodable video up to 60 seconds, transcribe speech locally with Whisper Tiny via Transformers.js/ONNX, edit caption text and timestamps, and export SRT.
 
-## Features
-- Upload video with a 60-second duration limit
-- Whisper speech-to-text transcription
-- Editable caption text and start/end timestamps
-- Download captions as SRT
-- Flask backend and responsive browser UI
-- Temporary upload cleanup
+## Deployment
+Import this repository into Vercel. No Python runtime, build command, or server-side dependencies are needed. Vercel serves the static files.
 
-## Run locally
-Prerequisites: Python 3.10+, FFmpeg (including `ffprobe`), and enough free disk/RAM for Whisper and PyTorch.
+## Processing and privacy
+The browser decodes video audio with Web Audio, resamples it to 16 kHz mono, and runs the Whisper Tiny ONNX model locally. Model files download from Hugging Face on first use and may be cached by the browser. Video/audio are not uploaded to a ClipCaption server.
 
-```bash
-pip install -r requirements.txt
-python app.py
-```
-Open `http://127.0.0.1:5000`.
-
-The first transcription downloads a Whisper model and can take time. Set `WHISPER_MODEL=tiny` for a lighter model; default is `base`.
-
-## Docker
-Build the included Dockerfile. It installs FFmpeg and defaults to the smaller `tiny` model on port 7860.
-
-## Deployment and privacy notes
-This is a starter, not production-hardened for public multi-user use. It has no account system or persistent job storage. Uploads are deleted after processing; results remain in the browser. Do not upload confidential videos. Free hosts may sleep, throttle CPU, or limit disk/memory. Whisper/PyTorch are heavy and may be slow or fail on constrained free tiers. Vercel static hosting alone cannot run this Python inference backend.
+## Limitations
+Browser codec support and available memory/CPU vary by device. First-time model download and transcription may take several minutes. Some mobile or low-memory devices may not have enough resources. No accounts or server-side media storage are included.
